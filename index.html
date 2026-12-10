@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Octavio Gutiérrez | Portafolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!--
+    ================================================================
+    CÓMO FUNCIONA (sin JavaScript):
+    - Los 3 círculos de abajo (radio) y la casilla "dark" están ocultos.
+      El CSS mira cuál está marcada y cambia el idioma o el tema.
+    - Cada texto traducible se escribe 3 veces:
+        <span class="es">Español</span>
+        <span class="en">English</span>
+        <span class="fr">Français</span>
+    ================================================================
+  -->
+  <input class="oculto" type="radio" name="idioma" id="l-es" checked>
+  <input class="oculto" type="radio" name="idioma" id="l-en">
+  <input class="oculto" type="radio" name="idioma" id="l-fr">
+  <input class="oculto" type="checkbox" id="dark">
+  <input class="oculto" type="checkbox" id="menu-check">
+
+  <!-- ================= MENÚ ================= -->
+  <header class="header">
+    <nav class="nav contenedor">
+      <a class="logo" href="#inicio"><span class="logo-sigla">OG</span><span class="logo-nombre">Octavio Gutiérrez</span></a>
+
+      <!-- Botón de menú para celular -->
+      <label class="boton-menu" for="menu-check" aria-label="Menú">☰</label>
+
+      <ul class="menu">
+        <li><a href="#sobre-mi"><span class="es">Sobre mí</span><span class="en">About</span><span class="fr">À propos</span></a></li>
+        <li><a href="#habilidades"><span class="es">Habilidades</span><span class="en">Skills</span><span class="fr">Compétences</span></a></li>
+        <li><a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span><span class="fr">Projets</span></a></li>
+        <li><a href="#certificaciones"><span class="es">Certificaciones</span><span class="en">Certifications</span><span class="fr">Certifications</span></a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span><span class="fr">Contact</span></a></li>
+      </ul>
+
+      <!-- Selector de idioma y modo oscuro -->
+      <div class="herramientas">
+        <label class="chip chip-es" for="l-es">ES</label>
+        <label class="chip chip-en" for="l-en">EN</label>
+        <label class="chip chip-fr" for="l-fr">FR</label>
+        <label class="chip tema" for="dark" title="Claro / Oscuro · Light / Dark · Clair / Sombre" aria-label="Claro / Oscuro"><span class="icono-tema"></span></label>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= INICIO ================= -->
+    <section class="hero contenedor" id="inicio">
+      <div class="hero-texto">
+        <p class="etiqueta">
+          <span class="es">Desarrollador Backend</span>
+          <span class="en">Backend Developer</span>
+          <span class="fr">Développeur Backend</span>
+        </p>
+
+        <h1>Octavio Gutiérrez Osuna</h1>
+
+        <p class="intro">
+          <span class="es">Soy un desarrollador amateur con una gran pasión por la lógica y la programación de servidores y bases de datos complejas</span>
+          <span class="en">I am an amateur developer with a deep passion for logic and programming complex servers and databases</span>
+          <span class="fr">Je suis un développeur amateur passionné par la logique et la programmation de serveurs et de bases de données complexes.</span>
+        </p>
+
+        <p class="idiomas">
+          <strong><span class="es">Idiomas:</span><span class="en">Languages:</span><span class="fr">Langues :</span></strong>
+          <span class="es">Español (nativo) · Inglés (C1) · Japonés (A2) · Francés (A1)</span>
+          <span class="en">Spanish (native) · English (C1) · Japanese (A2) · French (A1)</span>
+          <span class="fr">Espagnol (langue maternelle) · Anglais (C1) · Japonais (A2) · Français (A1)</span>
+        </p>
+
+        <div class="botones">
+          <a class="boton boton-principal" href="#proyectos"><span class="es">Ver proyectos</span><span class="en">View projects</span><span class="fr">Voir les projets</span></a>
+          <a class="boton" href="#contacto"><span class="es">Contactar</span><span class="en">Get in touch</span><span class="fr">Me contacter</span></a>
+        </div>
+      </div>
+
+      <img class="foto" src="assets/foto.jpg" alt="Octavio Gutiérrez Osuna" width="800" height="1067">
+    </section>
+
+    <!-- ================= SOBRE MÍ ================= -->
+    <section class="seccion contenedor" id="sobre-mi">
+      <h2><span class="es">Sobre mí</span><span class="en">About me</span><span class="fr">À propos de moi</span></h2>
+
+      <div class="dos-columnas">
+        <div class="tarjeta">
+          <p>
+            <span class="es">Desarrollador de software en formación y estudiante de preparatoria. Soy proactivo, buen compañero de equipo y muy organizado.</span>
+            <span class="en">Trainee software developer and high school student. I am proactive, a good teammate and very organized.</span>
+            <span class="fr">Développeur de logiciels en formation et lycéen. Je suis proactif, bon coéquipier et très organisé.</span>
+          </p>
+          <h3><span class="es">Intereses</span><span class="en">Interests</span><span class="fr">Centres d’intérêt</span></h3>
+          <ul class="etiquetas">
+            <li><span class="es">Ajedrez</span><span class="en">Chess</span><span class="fr">Échecs</span></li><li><span class="es">Programación</span><span class="en">Programming</span><span class="fr">Programmation</span></li><li><span class="es">Gimnasio</span><span class="en">Gym</span><span class="fr">Salle de sport</span></li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h3><span class="es">Formación académica</span><span class="en">Education</span><span class="fr">Formation</span></h3>
+          <ul class="formacion">
+            <li><strong><span class="es">Tecnologías de la información</span><span class="en">Information Technology</span><span class="fr">Technologies de l’information</span></strong><span><span class="es">Universidad Politécnica de Sinaloa</span><span class="en">Polytechnic University of Sinaloa</span><span class="fr">Université polytechnique de Sinaloa</span> · 2025-2026+</span></li>
+            <li><strong><span class="es">Bachillerato</span><span class="en">High school</span><span class="fr">Lycée</span></strong><span>Colegio Inglés de Durango · 2022-2025</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HABILIDADES ================= -->
+    <section class="seccion contenedor" id="habilidades">
+      <h2><span class="es">Habilidades</span><span class="en">Skills</span><span class="fr">Compétences</span></h2>
+
+      <div class="tres-columnas">
+        <div class="tarjeta">
+          <h3><span class="es">Lenguajes</span><span class="en">Languages</span><span class="fr">Langages</span></h3>
+          <ul class="etiquetas"><li>HTML5</li><li>CSS3</li><li>JAVASCRIPT</li><li>PYTHON</li><li>C/C++</li><li>JAVA</li></ul>
+        </div>
+        <div class="tarjeta">
+          <h3><span class="es">Tecnologías y frameworks</span><span class="en">Technologies and frameworks</span><span class="fr">Technologies et frameworks</span></h3>
+          <ul class="etiquetas"><li>FIGMA</li><li>MYSQL</li></ul>
+        </div>
+        <div class="tarjeta">
+          <h3><span class="es">Herramientas</span><span class="en">Tools</span><span class="fr">Outils</span></h3>
+          <ul class="etiquetas"><li>Git</li><li>GitHub</li><li>VS Code</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROYECTOS ================= -->
+    <section class="seccion contenedor" id="proyectos">
+      <h2><span class="es">Proyectos</span><span class="en">Projects</span><span class="fr">Projets</span></h2>
+
+      <div class="dos-columnas">
+
+        <!-- PROYECTO 1 -->
+        <article class="tarjeta">
+          <img class="captura" src="assets/proyecto1.jpg" alt="SIIAA" width="1200" height="672" loading="lazy">
+          <h3>SIIAA</h3>
+          <p>
+            <span class="es">[DESCRIPCIÓN: qué hace y cuál fue tu aporte.]</span>
+            <span class="en">[DESCRIPTION: what it does and your contribution.]</span>
+            <span class="fr">[DESCRIPTION : ce que ça fait et votre contribution.]</span>
+          </p>
+          <ul class="etiquetas"><li>[TECNOLOGÍA]</li><li>[TECNOLOGÍA]</li></ul>
+          <p class="enlaces">
+            <a href="https://sriu-upsin.netlify.app" target="_blank" rel="noopener"><span class="es">Ver sitio</span><span class="en">View site</span><span class="fr">Voir le site</span></a>
+          </p>
+        </article>
+
+        <!-- PROYECTO 2 -->
+        <article class="tarjeta">
+          <img class="captura captura-ajustada" src="assets/proyecto2.jpg" alt="[PROYECTO 2]" width="794" height="577" loading="lazy">
+          <h3>[NOMBRE DEL PROYECTO 2]</h3>
+          <p>
+            <span class="es">[DESCRIPCIÓN: qué hace y cuál fue tu aporte.]</span>
+            <span class="en">[DESCRIPTION: what it does and your contribution.]</span>
+            <span class="fr">[DESCRIPTION : ce que ça fait et votre contribution.]</span>
+          </p>
+          <ul class="etiquetas"><li>[TECNOLOGÍA]</li><li>[TECNOLOGÍA]</li></ul>
+          <p class="enlaces">
+            <a href="https://[URL-DEL-PROYECTO-2]" target="_blank" rel="noopener"><span class="es">Ver sitio</span><span class="en">View site</span><span class="fr">Voir le site</span></a>
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICACIONES ================= -->
+    <section class="seccion contenedor" id="certificaciones">
+      <h2><span class="es">Certificaciones y reconocimientos</span><span class="en">Certifications and awards</span><span class="fr">Certifications et distinctions</span></h2>
+
+      <div class="tres-columnas">
+        <article class="tarjeta">
+          <a class="enlace-captura" href="assets/cert1.pdf" target="_blank" rel="noopener"><img class="captura captura-cert" src="assets/cert1.jpg" alt="HTML Essentials" width="1033" height="700" loading="lazy"></a>
+          <h3>HTML Essentials</h3>
+          <p class="meta">Cisco Networking Academy · Universidad Politécnica de Sinaloa · 2026</p>
+          <a href="assets/cert1.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener"><span class="es">Ver credencial</span><span class="en">View credential</span><span class="fr">Voir le certificat</span></a>
+        </article>
+
+        <article class="tarjeta">
+          <a class="enlace-captura" href="assets/cert2.pdf" target="_blank" rel="noopener"><img class="captura captura-cert" src="assets/cert2.jpg" alt="CSS Essentials" width="1033" height="700" loading="lazy"></a>
+          <h3>CSS Essentials</h3>
+          <p class="meta">Cisco Networking Academy · Universidad Politécnica de Sinaloa · 2026</p>
+          <a href="assets/cert2.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener"><span class="es">Ver credencial</span><span class="en">View credential</span><span class="fr">Voir le certificat</span></a>
+        </article>
+
+        <article class="tarjeta">
+          <a class="enlace-captura" href="assets/cert3.pdf" target="_blank" rel="noopener"><img class="captura captura-cert" src="assets/cert3.jpg" alt="CCNA: Switching, Routing, and Wireless Essentials" width="1033" height="700" loading="lazy"></a>
+          <h3>CCNA: Switching, Routing, and Wireless Essentials</h3>
+          <p class="meta">Cisco Networking Academy · Universidad Politécnica de Sinaloa · 2026</p>
+          <a href="assets/cert3.pdf" target="_blank" rel="noopener" target="_blank" rel="noopener"><span class="es">Ver credencial</span><span class="en">View credential</span><span class="fr">Voir le certificat</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CV ================= -->
+    <section class="seccion contenedor" id="cv">
+      <div class="caja-cv">
+        <div>
+          <h2><span class="es">Currículum Vitae</span><span class="en">Résumé</span><span class="fr">Curriculum Vitae</span></h2>
+          <p><span class="es">Consulta mi trayectoria completa en PDF.</span><span class="en">Read my full background as a PDF.</span><span class="fr">Consultez mon parcours complet en PDF.</span></p>
+        </div>
+        <div class="botones">
+          <!-- Coloca tu archivo en: assets/cv.pdf -->
+          <a class="boton boton-blanco" href="assets/cv.pdf" target="_blank" rel="noopener"><span class="es">Ver CV</span><span class="en">View résumé</span><span class="fr">Voir le CV</span></a>
+          <a class="boton boton-borde" href="assets/cv.pdf" download><span class="es">Descargar PDF</span><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section class="seccion contenedor" id="contacto">
+      <h2><span class="es">Contacto</span><span class="en">Contact</span><span class="fr">Contact</span></h2>
+      <p class="intro"><span class="es">¿Tienes una propuesta o quieres colaborar? Escríbeme.</span><span class="en">Have a proposal or want to collaborate? Write to me.</span><span class="fr">Une proposition ou envie de collaborer ? Écrivez-moi.</span></p>
+
+      <ul class="contacto-lista">
+        <li><span><span class="es">Correo</span><span class="en">Email</span><span class="fr">E-mail</span></span><a href="mailto:2025030448@upsin.edu.mx">2025030448@upsin.edu.mx</a></li>
+        <li><span>GitHub</span><a href="https://github.com/OctavioGutierrez2007" target="_blank" rel="noopener">github.com/OctavioGutierrez2007</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/OctavioGutierrez2007" target="_blank" rel="noopener">linkedin.com/in/OctavioGutierrez2007</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer contenedor">
+    <p>© 2026 Octavio Gutiérrez Osuna</p>
+  </footer>
+
+</body>
+</html>

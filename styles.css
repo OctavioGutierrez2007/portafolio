@@ -1,0 +1,379 @@
+/* ==========================================================
+   PORTAFOLIO – styles.css (versión sencilla, sin JavaScript)
+   Para cambiar los colores, edita SOLO la sección "COLORES".
+   ========================================================== */
+
+
+/* ================= 1. COLORES ================= */
+
+/* Modo claro (por defecto) */
+body {
+  --fondo: #f3fbf6;
+  --tarjeta: #ffffff;
+  --texto: #0b2517;
+  --texto-suave: #48624f;
+  --borde: #d3eadb;
+  --color1: #059669;   /* verde esmeralda */
+  --color2: #65a30d;   /* verde lima */
+  --acento: #047857;   /* verde para textos y enlaces (buen contraste) */
+  --sobre-color: #04210f; /* texto sobre fondos de color */
+  --sombra: rgba(5, 150, 105, .2);
+  --degradado: linear-gradient(135deg, var(--color1), var(--color2));
+}
+
+/* Modo oscuro: se activa cuando la casilla #dark está marcada */
+body:has(#dark:checked) {
+  --fondo: #08120c;
+  --tarjeta: #0f1f16;
+  --texto: #eafff1;
+  --texto-suave: #9bbaa6;
+  --borde: #1c3a29;
+  --color1: #39ff88;   /* verde neón */
+  --color2: #b6ff3b;   /* lima neón */
+  --acento: #39ff88;
+  --sobre-color: #04210f;
+  --sombra: rgba(57, 255, 136, .18);
+}
+
+
+/* ================= 2. IDIOMAS ================= */
+
+/* Por defecto solo se ve el español */
+.en, .fr { display: none; }
+
+/* Si se marca EN: se oculta ES y se muestra EN */
+body:has(#l-en:checked) .es { display: none; }
+body:has(#l-en:checked) .en { display: inline; }
+
+/* Si se marca FR: se oculta ES y se muestra FR */
+body:has(#l-fr:checked) .es { display: none; }
+body:has(#l-fr:checked) .fr { display: inline; }
+
+/* Botón del idioma activo resaltado */
+body:has(#l-es:checked) .chip-es,
+body:has(#l-en:checked) .chip-en,
+body:has(#l-fr:checked) .chip-fr {
+  background: var(--degradado);
+  color: var(--sobre-color);
+  border-color: transparent;
+}
+
+
+/* ================= 3. BASE ================= */
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  color: var(--texto);
+  background: var(--fondo);
+  transition: background-color .3s, color .3s;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .7rem; font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin-bottom: 2rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--acento); font-weight: 600; }
+ul { list-style: none; margin: 0; padding: 0; }
+img { max-width: 100%; display: block; }
+
+.contenedor { width: min(100% - 2.5rem, 1080px); margin-inline: auto; }
+
+/* Los controles ocultos siguen existiendo, pero no se ven */
+.oculto { position: absolute; opacity: 0; pointer-events: none; }
+
+/* Línea decorativa bajo cada título de sección */
+h2::after {
+  content: "";
+  display: block;
+  width: 60px; height: 5px;
+  margin-top: .6rem;
+  border-radius: 3px;
+  background: var(--degradado);
+}
+
+
+/* ================= 4. MENÚ ================= */
+
+.header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--tarjeta);
+  border-bottom: 1px solid var(--borde);
+}
+
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 4rem;
+}
+
+/* Nombre a la izquierda: nunca se encoge ni se parte en dos líneas */
+.logo {
+  display: inline-flex; align-items: center; gap: .6rem;
+  flex-shrink: 0; white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Insignia con las iniciales */
+.logo-sigla {
+  display: grid; place-items: center;
+  width: 2.1rem; height: 2.1rem; border-radius: 10px;
+  background: var(--degradado);
+  color: var(--sobre-color);
+  font-size: .85rem; font-weight: 800; letter-spacing: .02em;
+  box-shadow: 0 4px 12px var(--sombra);
+}
+
+.logo-nombre {
+  font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em;
+  background: var(--degradado);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+
+.menu { display: flex; gap: 1.4rem; }
+.menu a { color: var(--texto-suave); text-decoration: none; font-size: .95rem; transition: color .2s; }
+.menu a:hover { color: var(--acento); }
+
+.herramientas { display: flex; gap: .4rem; flex-shrink: 0; }
+
+/* Botones pequeños (idioma y tema) */
+.chip {
+  cursor: pointer; font-size: .85rem; font-weight: 700;
+  padding: .3rem .65rem; border-radius: 8px;
+  border: 1px solid var(--borde); color: var(--texto);
+  transition: border-color .2s;
+}
+.chip:hover { border-color: var(--color1); }
+
+/* Foco visible con teclado (los controles reales están ocultos) */
+body:has(#l-es:focus-visible) .chip-es,
+body:has(#l-en:focus-visible) .chip-en,
+body:has(#l-fr:focus-visible) .chip-fr,
+body:has(#dark:focus-visible) .tema,
+body:has(#menu-check:focus-visible) .boton-menu {
+  outline: 3px solid var(--color1); outline-offset: 2px;
+}
+
+/* Botón hamburguesa: solo se ve en celular */
+.boton-menu { display: none; cursor: pointer; font-size: 1.5rem; color: var(--texto); }
+
+/* Icono claro/oscuro dibujado con CSS (no depende de la fuente) */
+.icono-tema {
+  display: block; width: 1rem; height: 1rem; margin-block: .15rem; border-radius: 50%;
+  border: 2px solid currentColor;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+
+/* ================= 5. INICIO ================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem; align-items: center;
+  padding-block: 5rem 4rem;
+}
+
+/* Manchas de color de fondo (decoración suave).
+   Ocupan todo el ancho de la pantalla y se desvanecen hacia abajo,
+   así no se ve ningún cuadro. */
+body { position: relative; }
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 800px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 500px at 80% 25%, color-mix(in srgb, var(--color1) 22%, transparent), transparent),
+    radial-gradient(circle 450px at 15% 45%, color-mix(in srgb, var(--color2) 16%, transparent), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: .3rem .9rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--color1) 14%, transparent);
+  color: var(--acento); font-weight: 700; font-size: .9rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  margin-block: .5rem 1rem;
+  background: var(--degradado);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+
+.intro { font-size: 1.15rem; color: var(--texto-suave); max-width: 60ch; }
+.idiomas { font-size: .95rem; color: var(--texto-suave); }
+
+.foto {
+  width: 100%; height: auto; max-width: 340px; aspect-ratio: 1;
+  justify-self: center;
+  border-radius: 50%;
+  border: 6px solid var(--tarjeta);
+  box-shadow: 0 0 0 5px var(--color1), 0 20px 40px var(--sombra);
+  object-fit: cover;
+  object-position: center 20%;   /* mantiene el rostro dentro del círculo */
+}
+
+
+/* ================= 6. BOTONES ================= */
+
+.botones { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+
+.boton {
+  display: inline-block; padding: .7rem 1.4rem; border-radius: 10px;
+  border: 2px solid var(--borde); background: var(--tarjeta);
+  color: var(--texto); text-decoration: none; font-weight: 700;
+  transition: transform .2s, border-color .2s;
+}
+.boton:hover { transform: translateY(-2px); border-color: var(--color1); }
+
+.boton-principal { background: var(--degradado); border-color: transparent; color: var(--sobre-color); }
+.boton-blanco { background: var(--sobre-color); border-color: var(--sobre-color); color: #fff; }
+.boton-borde { background: transparent; border-color: var(--sobre-color); color: var(--sobre-color); }
+
+
+/* ================= 7. SECCIONES Y TARJETAS ================= */
+
+.seccion { padding-block: 4rem; }
+
+.dos-columnas  { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+.tres-columnas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--color1);
+  border-radius: 14px;
+  padding: 1.6rem;
+  transition: transform .2s, box-shadow .2s;
+}
+.tarjeta:hover { transform: translateY(-3px); box-shadow: 0 12px 28px var(--sombra); }
+
+/* Etiquetas de tecnologías */
+.etiquetas { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.etiquetas li {
+  font-size: .85rem; font-weight: 600;
+  padding: .25rem .8rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--color2) 15%, transparent);
+  color: var(--texto);
+}
+
+/* Formación académica */
+.formacion { display: grid; gap: 1.2rem; border-left: 3px solid var(--color2); padding-left: 1.2rem; }
+.formacion li { display: grid; }
+.formacion span, .meta { color: var(--texto-suave); font-size: .92rem; }
+
+/* Imágenes de proyectos y certificados */
+.captura { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 1rem; }
+
+/* Imagen que no debe recortarse (fondo blanco para que se vea en modo oscuro) */
+.captura-ajustada { object-fit: contain; background: #fff; }
+
+/* Certificados: proporción real del documento, sin recortar */
+.captura-cert { aspect-ratio: 930 / 630; object-fit: contain; background: #fff; border: 1px solid var(--borde); }
+.enlace-captura { display: block; }
+
+/* Cuadros temporales para tus imágenes */
+.placeholder {
+  display: grid; place-items: center; text-align: center;
+  background: color-mix(in srgb, var(--color1) 10%, var(--tarjeta));
+  border: 2px dashed var(--color1);
+  color: var(--texto-suave); font-size: .9rem; padding: 1rem;
+}
+
+.enlaces { display: flex; gap: 1.2rem; margin: 0; }
+
+
+/* ================= 8. CV ================= */
+
+.caja-cv {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.5rem; padding: 2.5rem;
+  border-radius: 18px;
+  background: var(--degradado);
+  color: var(--sobre-color);
+}
+.caja-cv h2 { margin-bottom: .5rem; }
+.caja-cv h2::after { background: var(--sobre-color); }
+.caja-cv p { margin: 0; }
+.caja-cv .botones { margin: 0; }
+
+
+/* ================= 9. CONTACTO Y PIE ================= */
+
+.contacto-lista { display: grid; gap: .8rem; max-width: 560px; }
+.contacto-lista li {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  padding: 1rem 1.2rem; border-radius: 12px;
+  background: var(--tarjeta); border: 1px solid var(--borde);
+}
+.contacto-lista li > span { color: var(--texto-suave); }
+.contacto-lista a { word-break: break-all; }
+
+.footer { padding-block: 2rem; border-top: 1px solid var(--borde); color: var(--texto-suave); text-align: center; }
+.footer p { margin: 0; }
+
+
+/* ================= 10. TABLET ================= */
+
+@media (max-width: 900px) {
+  .tres-columnas { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; padding-block: 3rem; }
+  .foto { order: -1; max-width: 240px; justify-self: start; }
+}
+
+
+/* ================= 11. CELULAR ================= */
+
+@media (max-width: 720px) {
+  .nav { flex-wrap: wrap; row-gap: 0; padding-block: .5rem; }
+  .logo { order: 1; }
+  .herramientas { order: 2; margin-left: auto; }
+  .boton-menu { display: block; order: 3; }
+
+  /* El menú está oculto hasta tocar el botón ☰ */
+  .menu { display: none; flex-basis: 100%; flex-direction: column; gap: 0; order: 4; padding-bottom: .8rem; }
+  body:has(#menu-check:checked) .menu { display: flex; }
+  .menu a { display: block; padding: .6rem 0; border-top: 1px solid var(--borde); }
+
+  .dos-columnas, .tres-columnas { grid-template-columns: 1fr; }
+  .seccion { padding-block: 3rem; }
+}
+
+
+/* Pantallas muy angostas: el nombre sigue completo, solo se compacta lo demás */
+@media (max-width: 420px) {
+  .logo { gap: .45rem; }
+  .logo-sigla { width: 1.8rem; height: 1.8rem; font-size: .72rem; border-radius: 8px; }
+  .logo-nombre { font-size: 1.02rem; }
+  .nav { gap: .5rem; }
+  .boton-menu { font-size: 1.4rem; margin-left: auto; }
+
+  /* Idioma y tema pasan al menú desplegable para que el nombre nunca se comprima */
+  .herramientas {
+    display: none; order: 5; flex-basis: 100%; margin-left: 0;
+    padding: .7rem 0 .9rem; border-top: 1px solid var(--borde);
+  }
+  body:has(#menu-check:checked) .herramientas { display: flex; }
+}
+
+
+/* ================= 12. ACCESIBILIDAD ================= */
+
+/* Si el usuario prefiere menos movimiento, se quitan las animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
